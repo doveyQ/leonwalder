@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+
+# environment variables
+.env
+.env.*
+
+# logs
+npm-debug.log*
+
+# Cloudflare local files
+.wrangler/
+
+# editor and OS files
+.vscode/
+.idea/
+.DS_Store
