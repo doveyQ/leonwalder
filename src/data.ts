@@ -67,12 +67,19 @@ export const projects: Project[] = [
   },
 ];
 
-export const education = [
+export type Row = { date: string; title: string; org: string; notes?: string[] };
+
+export const education: Row[] = [
   { date: "2025 –", title: "BSc Software Engineering and Management", org: "TU Graz" },
-  { date: "2019 – 24", title: "Network Technology & Cyber Security", org: "HTL Villach" },
+  {
+    date: "2019 – 24",
+    title: "Network Technology & Cyber Security",
+    org: "HTL Villach",
+    notes: ["Diploma thesis on penetration testing"],
+  },
 ];
 
-export const experience = [
+export const experience: Row[] = [
   { date: "2026 –", title: "Web Developer", org: "kjub" },
   { date: "2024", title: "Junior Security Intern", org: "BPN Group" },
   { date: "2023", title: "Penetration Testing Intern", org: "addIT" },

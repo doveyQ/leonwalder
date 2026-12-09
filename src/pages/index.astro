@@ -81,7 +81,14 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
                 {education.map((b) => (
                   <li>
                     <span class="mono muted">{b.date}</span>
-                    <span class="row-title">{b.title}</span>
+                    <div>
+                      <span class="row-title">{b.title}</span>
+                      {b.notes && (
+                        <ul class="row-notes">
+                          {b.notes.map((n) => <li>{n}</li>)}
+                        </ul>
+                      )}
+                    </div>
                     <span class="muted">{b.org}</span>
                   </li>
                 ))}

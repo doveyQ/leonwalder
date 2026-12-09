@@ -371,6 +371,21 @@ a:focus-visible {
   letter-spacing: -0.01em;
 }
 
+.rows .row-notes li {
+  display: block;
+  position: relative;
+  padding: 0.2rem 0 0 1rem;
+  border: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.rows .row-notes li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
