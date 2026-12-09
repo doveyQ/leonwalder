@@ -1,0 +1,8 @@
+// Cloudflare Workers config: serve the static Astro build from ./dist
+{
+  "name": "leonwalder",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
