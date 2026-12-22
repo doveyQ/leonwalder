@@ -4,6 +4,9 @@
 export const profile = {
   name: "Leon Walder",
   intro: "Software Engineering student at TU Graz.",
+  // Search result snippet (meta description).
+  description:
+    "Leon Walder. I'm a Software Engineering student at TU Graz, interested in security, AI and building software.",
   github: { label: "github.com/doveyQ", href: "https://github.com/doveyQ" },
   linkedin: {
     label: "linkedin.com/in/leonwalder",

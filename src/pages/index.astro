@@ -14,7 +14,7 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{profile.name}</title>
-    <meta name="description" content={`${profile.name}, ${profile.intro}`} />
+    <meta name="description" content={profile.description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
@@ -115,7 +115,7 @@ const pad = (n: number) => String(n + 1).padStart(2, "0");
                 {tools.map((t) => <li>{t}</li>)}
               </ul>
             </div>
-            <div>
+            <div data-nosnippet>
               <h2 class="sub mono">Away from the desk</h2>
               <p class="aside-text">Besides uni, I do a lot of sports.</p>
             </div>
