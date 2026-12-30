@@ -1,10 +1,11 @@
 // Finds room for each shape next to its text. The CSS decides which layout a
 // window gets (--layout in stage.css); this file only measures the result.
 import { clamp } from "./math";
-import { HOLD, LAST_STOP, type Extent } from "./shapes";
+import { HOLD, LAST_STOP, POINTER_END, type Extent } from "./shapes";
 
 export type Place = { x: number; y: number; unit: number; floor: number };
-export type Layout = "desk" | "side" | "phone";
+// wide: text on the left, shape on the right. tall: shape above the text.
+export type Layout = "wide" | "tall";
 
 const CONTACT = LAST_STOP;
 const MIN_ROOM = 84; // px. With less height than this, a shape is not worth it.
@@ -21,53 +22,52 @@ function fit(room: Box, e: Extent, unit: number, y: number, floor: number): Plac
 export function placeShapes(
   layout: Layout, W: number, H: number, hero: HTMLElement, sections: HTMLElement[], extents: Extent[],
 ): Place[] | null {
-  const deskUnit = Math.min(H * 0.285, W * 0.172);
-  if (layout === "desk") {
-    const heights = [0.48, 0.53, 0.53, 0.5, 0.54, 0.53, 0.47];
-    return heights.map((h) => {
-      const y = H * h;
-      return { x: W / 2, y, unit: deskUnit, floor: Math.min(H * 0.9, y + deskUnit * 1.4) };
-    });
-  }
-
   const places: Place[] = [];
+  const ball = Math.min(H * 0.285, W * 0.172);
   const name = hero.querySelector<HTMLElement>("h1")!, intro = hero.querySelector<HTMLElement>("p")!;
-  if (layout === "phone") {
+  const headerEnd = 64;
+
+  if (layout === "wide") {
+    const y = H * 0.48;
+    places.push({ x: W / 2, y, unit: ball, floor: Math.min(H * 0.9, y + ball * 1.4) });
+  } else {
     const room = { left: 20, right: W - 20, top: name.offsetTop + name.offsetHeight - 4, bottom: intro.offsetTop - 28 };
     if (room.bottom - room.top < MIN_ROOM) return null;
     places.push(fit(room, extents[0], W * 0.33, H * 0.54, intro.offsetTop - 14));
-  } else {
-    const y = H * 0.48;
-    places.push({ x: W / 2, y, unit: deskUnit, floor: Math.min(H * 0.9, y + deskUnit * 1.4) });
   }
 
   for (let stop = 1; stop <= LAST_STOP; stop++) {
-    const section = sections[stop - 1];
-    const heading = section.querySelector<HTMLElement>(".heading")!;
-    const body = section.querySelector<HTMLElement>(".body")!;
-    const headingEnd = heading.offsetTop + heading.offsetHeight;
-    const room = { left: 20, right: W - 20, top: headingEnd + 8, bottom: H - 20 };
-    let unit = W * 0.33 * HOLD[stop].phone, y = H * 0.34;
+    const content = sections[stop - 1].querySelector<HTMLElement>(".content")!;
 
-    if (layout === "phone") {
-      const top = Math.round(Math.min(H * (stop === CONTACT ? 0.7 : W < 600 ? 0.565 : 0.64), H - body.offsetHeight - 20));
-      body.style.top = `${top}px`;
-      room.bottom = top - 14;
-    } else if (stop === CONTACT) {
-      room.top = 60;
-      room.bottom = body.offsetTop - 10;
-      unit = H;
-    } else {
-      if (body.scrollHeight > body.clientHeight + 1) return null;
-      room.right = body.offsetLeft - 20;
-      room.bottom = body.offsetTop + body.offsetHeight;
-      unit = H;
-      y = (room.top + room.bottom) / 2;
+    if (layout === "wide") {
+      const edge = content.offsetLeft;
+      const css = getComputedStyle(content);
+      const low = parseFloat(css.getPropertyValue("--low")), high = parseFloat(css.getPropertyValue("--high"));
+      const height = content.offsetHeight;
+      if (high + height > H - low) return null;
+      content.style.top = `${Math.round(clamp(H * 0.48 - height / 2, high, H - low - height))}px`;
+      const room = {
+        left: edge + content.offsetWidth + Math.max(24, W * 0.03),
+        right: W - edge,
+        top: headerEnd + 12,
+        bottom: H - Math.max(low, H * 0.1),
+      };
+      let unit = ball, y = H * 0.49;
+      if (stop === CONTACT) {
+        // The link ends level with the email address.
+        const email = content.querySelector<HTMLElement>(".row")!;
+        unit = Math.min(ball * 0.82, (room.right - room.left) / (2 * extents[stop].x));
+        y = content.offsetTop + email.offsetTop + email.offsetHeight / 2 + POINTER_END[1] * unit;
+      }
+      places.push(fit(room, extents[stop], unit, y, H * 0.9));
+      continue;
     }
-    // The pointer has to end right above the email button.
-    if (stop === CONTACT) y = H;
+
+    const top = Math.round(Math.min(H * (W < 600 ? 0.47 : 0.56), H - content.offsetHeight - 24));
+    content.style.top = `${top}px`;
+    const room = { left: 20, right: W - 20, top: headerEnd, bottom: top - 22 };
     if (room.bottom - room.top < MIN_ROOM) return null;
-    places.push(fit(room, extents[stop], unit, y, room.bottom));
+    places.push(fit(room, extents[stop], W * 0.33 * HOLD[stop].phone, (room.top + room.bottom) / 2, top - 12));
   }
   return places;
 }

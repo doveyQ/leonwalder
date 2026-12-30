@@ -1,18 +1,20 @@
 ---
 import PillLink from "../PillLink.astro";
+import Row from "../Row.astro";
 import Section from "./Section.astro";
 import { projects } from "../../content/site";
 ---
 
 <Section id="projects">
-  {projects.map((p, i) => (
-    <div class="label" data-label={i ? "project-right" : "project-left"}>
-      <h3 class="big">{p.title}</h3>
-      <p>{p.text}</p>
-      <PillLink href={p.link.href}>{p.link.label}</PillLink>
-    </div>
-  ))}
-  {projects.flatMap((p) => p.leaves).map((leaf, i) => (
-    <p class="label leaf" data-label={`leaf-${i + 1}`}>{leaf}</p>
-  ))}
+  <ul class="rows">
+    {projects.map((p, i) => (
+      <Row label={p.title} row={i} strong>
+        <p class="plain">{p.text}</p>
+        <div class="row-end">
+          <p>{p.leaves.join(", ")}</p>
+          <PillLink href={p.link.href}>{p.link.label}</PillLink>
+        </div>
+      </Row>
+    ))}
+  </ul>
 </Section>

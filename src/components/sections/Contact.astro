@@ -1,11 +1,40 @@
 ---
-import PillLink from "../PillLink.astro";
+import Arrow from "../Arrow.astro";
 import Section from "./Section.astro";
-import { profile } from "../../content/site";
+import { contact, profile } from "../../content/site";
 ---
 
 <Section id="contact">
-  <div class="label" data-label="contact">
-    <PillLink href={profile.email.href} class="pill-solid pill-mail">{profile.email.label}</PillLink>
+  <p class="lead">{contact.text}</p>
+  <ul class="rows">
+    {contact.links.map((link) => (
+      <li>
+        <a class="row row-link" href={link.href}>
+          <span class="row-label">{link.label}</span>
+          <span class="row-text">{link.text}</span>
+          <Arrow />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="actions">
+    <a class="pill pill-solid" href={profile.email.href}>Write an email</a>
+    <button class="pill copy" type="button" data-copy={profile.email.label}>Copy address</button>
   </div>
 </Section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-copy]")!;
+  const label = button.textContent;
+  let timer = 0;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Could not copy";
+    }
+    clearTimeout(timer);
+    timer = window.setTimeout(() => (button.textContent = label), 1800);
+  });
+</script>

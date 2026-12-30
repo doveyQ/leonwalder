@@ -1,7 +1,6 @@
 // Runs the stage: measures the page, follows the scroll position, draws.
 import { sections as list } from "../../content/site";
-import { placeAt, Spheres } from "./draw";
-import { Labels } from "./labels";
+import { Spheres } from "./draw";
 import { placeShapes, type Layout, type Place } from "./layout";
 import { clamp, smooth } from "./math";
 import { rawProgress, restingProgress, scrollToStop } from "./scroll";
@@ -18,14 +17,14 @@ const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-jum
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 const spheres = new Spheres();
-const labels = new Labels();
 
 let W = 0, H = 0, density = 1;
-let layout: Layout = "desk";
+let layout: Layout = "wide";
 let places: Place[] | null = null; // null: plain document, no stage
 let progress = 0, near = -1;
 let frame = 0, last = 0;
 let mouse: { x: number; y: number } | null = null;
+let hover: { stop: number; row: number } | null = null;
 let palette = readPalette();
 let wave: { t: number; from: Palette } | null = null; // the theme is changing
 
@@ -43,17 +42,15 @@ function measure() {
   W = stage.clientWidth;
   H = stage.clientHeight;
   layout = getComputedStyle(root).getPropertyValue("--layout").trim() as Layout;
-  for (const s of sections) s.querySelector<HTMLElement>(".body")!.style.top = "";
+  for (const s of sections) s.querySelector<HTMLElement>(".content")!.style.top = "";
   places = placeShapes(layout, W, H, hero, sections, spheres.extents);
-  labels.clear();
 
   if (!places) {
     root.classList.remove("staged");
-    for (const el of [hero, mini, ...sections]) el.removeAttribute("style");
+    for (const el of [hero, mini, ...sections, ...stage.querySelectorAll(".content")]) el.removeAttribute("style");
     near = -1;
     return;
   }
-  if (layout === "desk") labels.measure(sections);
 
   // At most 2x, and never more than about 9 million pixels.
   density = Math.min(2, devicePixelRatio || 1, Math.sqrt(9e6 / (W * H)));
@@ -95,8 +92,8 @@ function render(now: number) {
   context.setTransform(density, 0, 0, density, 0, 0);
   context.clearRect(0, 0, W, H);
   spheres.draw(context, {
-    progress, time, dt, places, palette,
-    mouse: still.matches || layout === "phone" ? null : mouse,
+    progress, time, dt, places, palette, hover,
+    mouse: still.matches || layout === "tall" ? null : mouse,
     // The new colours run down through the spheres.
     previous: wave && { palette: wave.from, front: smooth(wave.t) * H * 1.1 - 20 },
   });
@@ -105,7 +102,6 @@ function render(now: number) {
   hero.style.transform = `translateY(${-progress * H * 0.16}px)`;
   show(mini, clamp(progress * 4 - 1, 0, 1));
   sections.forEach((el, i) => show(el, clamp(1 - (Math.abs(progress - i - 1) - 0.06) * 7, 0, 1)));
-  labels.move(progress, time, placeAt(places, progress));
 
   if (!still.matches) wake();
 }
@@ -138,6 +134,24 @@ document.addEventListener("pointermove", (e) => {
   mouse = e.pointerType === "mouse" ? { x: e.clientX, y: e.clientY } : null;
 });
 root.addEventListener("pointerleave", () => (mouse = null));
+
+// Pointing at a row of text lights up its part of the shape.
+sections.forEach((section, i) => {
+  section.querySelectorAll<HTMLElement>("[data-row]").forEach((el) => {
+    const light = () => {
+      hover = { stop: i + 1, row: Number(el.dataset.row) };
+      wake();
+    };
+    const clear = () => {
+      hover = null;
+      wake();
+    };
+    el.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && light());
+    el.addEventListener("pointerleave", clear);
+    el.addEventListener("focusin", light);
+    el.addEventListener("focusout", clear);
+  });
+});
 still.addEventListener("change", wake);
 
 new MutationObserver(() => {

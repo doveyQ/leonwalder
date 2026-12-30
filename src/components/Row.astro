@@ -1,0 +1,15 @@
+---
+// One line of a section: a label on the left, the details next to it.
+interface Props {
+  label: string;
+  // Which part of the shape this row belongs to.
+  row?: number;
+  strong?: boolean;
+}
+const { label, row, strong } = Astro.props;
+---
+
+<li class="row" data-row={row}>
+  <span class:list={["row-label", { strong }]}>{label}</span>
+  <div class="row-text"><slot /></div>
+</li>

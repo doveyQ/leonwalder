@@ -1,13 +1,16 @@
 ---
+import Row from "../Row.astro";
 import Section from "./Section.astro";
 import { education } from "../../content/site";
 ---
 
 <Section id="education">
-  {education.map((e, i) => (
-    <div class="label" data-label={i ? "education-left" : "education-right"}>
-      <h3>{e.title}</h3>
-      {e.lines.map((line) => <p>{line}</p>)}
-    </div>
-  ))}
+  <ul class="rows">
+    {education.map((e, i) => (
+      <Row label={e.years} row={i}>
+        <h3>{e.title}</h3>
+        {e.lines.map((line) => <p>{line}</p>)}
+      </Row>
+    ))}
+  </ul>
 </Section>
