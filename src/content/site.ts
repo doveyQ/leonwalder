@@ -59,7 +59,7 @@ export const experience = [
 export const projects = [
   {
     title: "lenext",
-    text: "A length-extension attack in Rust. It forges valid tags for a naive MAC without the key, and shows why Ascon resists.",
+    text: "A length-extension attack in Rust. It forges valid MAC tags without the key, and shows why Ascon resists.",
     link: { label: "lenext on GitHub", href: "https://github.com/doveyQ/lenext" },
     leaves: ["Rust", "Python", "Ascon"],
   },

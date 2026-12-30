@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Stage from "../components/Stage.astro";
 import Header from "../components/Header.astro";
 import SectionNav from "../components/SectionNav.astro";
 import Hero from "../components/sections/Hero.astro";
@@ -12,9 +13,9 @@ import Contact from "../components/sections/Contact.astro";
 ---
 
 <Base>
-  <Header />
-  <SectionNav />
-  <main>
+  <Stage>
+    <Header slot="top" />
+    <SectionNav slot="top" />
     <Hero />
     <About />
     <Education />
@@ -22,5 +23,5 @@ import Contact from "../components/sections/Contact.astro";
     <Projects />
     <Interests />
     <Contact />
-  </main>
+  </Stage>
 </Base>

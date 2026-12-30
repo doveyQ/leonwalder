@@ -1,0 +1,15 @@
+---
+import "../styles/stage.css";
+---
+
+<div class="track">
+  <div class="stage">
+    <slot name="top" />
+    <canvas aria-hidden="true"></canvas>
+    <main><slot /></main>
+  </div>
+</div>
+
+<script>
+  import "../scripts/spheres/index";
+</script>

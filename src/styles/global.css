@@ -88,6 +88,11 @@ canvas {
   display: none;
 }
 
+.label p,
+.hero-text {
+  text-wrap: pretty;
+}
+
 .hero-text,
 .shape-name {
   font-size: calc(var(--fs) * 1.1875);
@@ -238,6 +243,34 @@ canvas {
 
 .leaf {
   display: none;
+}
+
+/* Phones: a flatter header */
+@media (max-width: 599.98px) {
+  .header {
+    padding-top: 12px;
+  }
+
+  .header .pill {
+    min-height: 40px;
+    padding: 0 15px;
+  }
+}
+
+/* Very narrow phones: the buttons need the space more than the name does. */
+@media (max-width: 359.98px) {
+  .header .pill {
+    padding: 0 10px;
+    font-size: 0.875rem;
+  }
+
+  .mini {
+    font-size: 0.9375rem;
+  }
+
+  .profiles {
+    gap: 5px;
+  }
 }
 
 @media (min-width: 900px) {

@@ -1,0 +1,152 @@
+// Runs the stage: measures the page, follows the scroll position, draws.
+import { sections as list } from "../../content/site";
+import { placeAt, Spheres } from "./draw";
+import { Labels } from "./labels";
+import { placeShapes, type Layout, type Place } from "./layout";
+import { clamp } from "./math";
+import { rawProgress, restingProgress, scrollToStop } from "./scroll";
+import { readPalette } from "./theme";
+
+const root = document.documentElement;
+const stage = document.querySelector<HTMLElement>(".stage")!;
+const canvas = stage.querySelector("canvas")!;
+const context = canvas.getContext("2d")!;
+const hero = stage.querySelector<HTMLElement>(".hero")!;
+const mini = stage.querySelector<HTMLElement>(".mini")!;
+const sections = list.map((s) => document.getElementById(s.id)!);
+const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-jump]"));
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+const spheres = new Spheres();
+const labels = new Labels();
+
+let W = 0, H = 0, density = 1;
+let layout: Layout = "desk";
+let places: Place[] | null = null; // null: plain document, no stage
+let progress = 0, near = -1;
+let frame = 0, last = 0;
+let mouse: { x: number; y: number } | null = null;
+let palette = readPalette();
+
+const stopOf = (hash: string) => list.findIndex((s) => `#${s.id}` === hash) + 1;
+
+function show(el: HTMLElement, amount: number) {
+  el.style.opacity = String(amount);
+  // Hidden parts must not take clicks or keyboard focus.
+  el.style.visibility = amount < 0.01 ? "hidden" : "visible";
+}
+
+function measure() {
+  const before = places ? rawProgress(H) : null;
+  root.classList.add("staged");
+  W = stage.clientWidth;
+  H = stage.clientHeight;
+  layout = getComputedStyle(root).getPropertyValue("--layout").trim() as Layout;
+  for (const s of sections) s.querySelector<HTMLElement>(".body")!.style.top = "";
+  places = placeShapes(layout, W, H, hero, sections, spheres.extents);
+  labels.clear();
+
+  if (!places) {
+    root.classList.remove("staged");
+    for (const el of [hero, mini, ...sections]) el.removeAttribute("style");
+    near = -1;
+    return;
+  }
+  if (layout === "desk") labels.measure(sections);
+
+  // At most 2x, and never more than about 9 million pixels.
+  density = Math.min(2, devicePixelRatio || 1, Math.sqrt(9e6 / (W * H)));
+  canvas.width = Math.round(W * density);
+  canvas.height = Math.round(H * density);
+
+  // Stay at the same section when the window changes size.
+  if (before !== null) scrollToStop(before, H, "instant");
+  render(performance.now());
+}
+
+function setNear(stop: number) {
+  if (stop === near) return;
+  const first = near === -1;
+  near = stop;
+  for (const a of links) a.setAttribute("aria-current", String(Number(a.dataset.jump) === stop));
+  if (!first) history.replaceState(history.state, "", stop ? `#${list[stop - 1].id}` : location.pathname + location.search);
+}
+
+function render(now: number) {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (!places) return;
+  const dt = clamp(now - (last || now), 8, 50);
+  last = now;
+
+  const raw = rawProgress(H), goal = restingProgress(raw);
+  if (still.matches) progress = Math.round(raw);
+  else progress += (goal - progress) * (1 - Math.exp(-dt / 170));
+  if (Math.abs(goal - progress) < 0.0005) progress = goal;
+  setNear(Math.round(progress));
+
+  const time = still.matches ? 0 : now / 1000;
+  context.setTransform(density, 0, 0, density, 0, 0);
+  context.clearRect(0, 0, W, H);
+  spheres.draw(context, {
+    progress, time, dt, places, palette,
+    mouse: still.matches || layout === "phone" ? null : mouse,
+    previous: null,
+  });
+
+  show(hero, clamp(1 - progress * 3.2, 0, 1));
+  hero.style.transform = `translateY(${-progress * H * 0.16}px)`;
+  show(mini, clamp(progress * 4 - 1, 0, 1));
+  sections.forEach((el, i) => show(el, clamp(1 - (Math.abs(progress - i - 1) - 0.06) * 7, 0, 1)));
+  labels.move(progress, time, placeAt(places, progress));
+
+  if (!still.matches) wake();
+}
+
+function wake() {
+  if (!frame && places && !document.hidden) frame = requestAnimationFrame(render);
+}
+
+function jump(stop: number, behavior: ScrollBehavior) {
+  scrollToStop(stop, H, still.matches ? "instant" : behavior);
+  wake();
+}
+
+for (const a of links)
+  a.addEventListener("click", (e) => {
+    if (!places || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    jump(Number(a.dataset.jump), "smooth");
+  });
+
+addEventListener("scroll", wake, { passive: true });
+addEventListener("hashchange", () => places && jump(stopOf(location.hash), "smooth"));
+document.addEventListener("visibilitychange", () => {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  last = 0;
+  wake();
+});
+document.addEventListener("pointermove", (e) => {
+  mouse = e.pointerType === "mouse" ? { x: e.clientX, y: e.clientY } : null;
+});
+root.addEventListener("pointerleave", () => (mouse = null));
+still.addEventListener("change", wake);
+
+// Go straight to the section in the address, without a flight from the ball.
+measure();
+if (places) {
+  if (stopOf(location.hash)) scrollToStop(stopOf(location.hash), H, "instant");
+  progress = restingProgress(rawProgress(H));
+  render(performance.now());
+}
+
+let timer = 0;
+new ResizeObserver(() => {
+  clearTimeout(timer);
+  timer = window.setTimeout(() => {
+    // In the plain layout the stage grows with its text, so compare the window.
+    measure();
+  }, 60);
+}).observe(root);
+document.fonts?.ready.then(measure);

@@ -14,6 +14,10 @@ import { profile } from "../content/site";
     <title>{profile.name}</title>
     <meta name="description" content={profile.description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      // Before the first paint: with JavaScript, the page is the sphere stage.
+      document.documentElement.classList.add("staged");
+    </script>
   </head>
   <body>
     <slot />
