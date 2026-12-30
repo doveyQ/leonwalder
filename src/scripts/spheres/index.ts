@@ -11,7 +11,7 @@ const stage = document.querySelector<HTMLElement>(".stage")!;
 const canvas = stage.querySelector("canvas")!;
 const context = canvas.getContext("2d")!;
 const hero = stage.querySelector<HTMLElement>(".hero")!;
-const mini = stage.querySelector<HTMLElement>(".mini")!;
+const toTop = stage.querySelector<HTMLElement>(".to-top")!;
 const sections = list.map((s) => document.getElementById(s.id)!);
 const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-jump]"));
 const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -60,7 +60,7 @@ function measure() {
 
   if (!places) {
     root.classList.remove("staged");
-    for (const el of [hero, mini, ...sections, ...stage.querySelectorAll(".content")]) el.removeAttribute("style");
+    for (const el of [hero, toTop, ...sections, ...stage.querySelectorAll(".content")]) el.removeAttribute("style");
     near = -1;
     return;
   }
@@ -119,7 +119,7 @@ function render(now: number) {
 
   show(hero, clamp(1 - progress * 3.2, 0, 1));
   hero.style.transform = `translateY(${-progress * H * 0.16}px)`;
-  show(mini, clamp(progress * 4 - 1, 0, 1));
+  show(toTop, clamp(progress * 4 - 1, 0, 1));
   sections.forEach((el, i) => show(el, clamp(1 - (Math.abs(progress - i - 1) - 0.06) * 7, 0, 1)));
 
   if (!still.matches) wake();

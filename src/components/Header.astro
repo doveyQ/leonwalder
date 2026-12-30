@@ -1,11 +1,12 @@
 ---
+import BackToTop from "./BackToTop.astro";
 import PillLink from "./PillLink.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import { profile } from "../content/site";
 ---
 
 <header class="header">
-  <a class="mini" href="/" data-jump="0">{profile.name}</a>
+  <BackToTop />
   <div class="tools">
     <nav class="profiles" aria-label="Profiles">
       <PillLink href={profile.github.href} rel="me">{profile.github.label}</PillLink>

@@ -46,19 +46,22 @@ h2 {
   color: var(--title);
 }
 
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
 h1 {
   display: flex;
-  font-size: clamp(3.5rem, 15vw, 9rem);
-  font-weight: 700;
-  line-height: 0.86;
-  letter-spacing: -0.055em;
+  font-size: clamp(4.5rem, 19vw, 11.5rem);
+  line-height: 0.7;
 }
 
 h2 {
-  font-size: 2.5rem;
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  font-size: 3rem;
+  line-height: 0.88;
 }
 
 /* "as a stack" */
@@ -199,17 +202,13 @@ a:hover > .arrow {
   align-items: center;
   justify-content: center;
   gap: 0.5em;
-  min-height: max(38px, 2.45em);
-  padding: 0 1.05em;
+  min-height: max(38px, 2.04em);
+  padding: 0 0.9em;
   border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
   border-radius: 999px;
   background: none;
   color: var(--ink);
-  font: inherit;
-  font-size: calc(var(--fs) * 0.9375);
-  font-weight: 450;
-  line-height: 1;
-  letter-spacing: -0.005em;
+  font: 400 calc(var(--fs) * 1.125) / 1 var(--display);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -217,6 +216,11 @@ a:hover > .arrow {
     background-color 200ms ease,
     border-color 200ms ease,
     color 200ms ease;
+}
+
+.pill .arrow {
+  width: 0.58em;
+  height: 0.58em;
 }
 
 .pill:hover {
@@ -239,15 +243,15 @@ a:hover > .arrow {
 }
 
 .actions .pill {
-  min-height: max(46px, 2.7em);
-  padding: 0 1.4em;
-  font-size: var(--fs);
+  min-height: max(46px, 2.25em);
+  padding: 0 1.17em;
+  font-size: calc(var(--fs) * 1.2);
 }
 
 /* Copying needs JavaScript, so the button only shows with it. */
 .copy {
   display: none;
-  min-width: 9.6em;
+  min-width: 8em;
 }
 
 [data-theme] .copy {
@@ -263,14 +267,8 @@ a:hover > .arrow {
   padding: 20px var(--gutter) 0;
 }
 
-.mini {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  font-weight: 500;
-  letter-spacing: -0.012em;
-  text-decoration: none;
-  white-space: nowrap;
+.tools {
+  margin-left: auto;
 }
 
 .tools,
@@ -291,10 +289,10 @@ a:hover > .arrow {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: max(40px, 2.6em);
+  min-height: max(40px, 2.17em);
   color: var(--muted);
-  font-size: calc(var(--fs) * 0.9375);
-  letter-spacing: -0.005em;
+  font-family: var(--display);
+  font-size: calc(var(--fs) * 1.125);
   text-decoration: none;
   transition: color 200ms ease;
 }
@@ -353,7 +351,7 @@ a:hover > .arrow {
   }
 
   h2 {
-    font-size: 2rem;
+    font-size: 2.375rem;
   }
 
   .row {
@@ -386,11 +384,11 @@ a:hover > .arrow {
   }
 }
 
-/* Very narrow phones: the buttons need the space more than the name does. */
+/* Very narrow phones */
 @media (max-width: 359.98px) {
   .header .pill {
     padding: 0 9px;
-    font-size: 0.875rem;
+    font-size: 1rem;
   }
 
   .tools,
@@ -417,14 +415,6 @@ a:hover > .arrow {
 }
 
 @media (max-width: 319.98px) {
-  .mini {
-    display: none;
-  }
-
-  .header {
-    justify-content: flex-end;
-  }
-
   .row,
   .row-link {
     grid-template-columns: 1fr;

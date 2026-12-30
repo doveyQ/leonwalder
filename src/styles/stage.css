@@ -39,10 +39,6 @@
   pointer-events: auto;
 }
 
-.staged .mini {
-  visibility: hidden;
-}
-
 .staged .section-nav {
   display: none;
 }
@@ -54,7 +50,7 @@
 }
 
 /* The first name in capitals, across the page. Each letter's box is as high as
-   the letter (0.7em). Wide: the ball is the O. Tall: the O is an outline, and
+   the letter (15/27em). Wide: the ball is the O. Tall: the O is an outline, and
    the ball has dropped out of it. */
 .staged h1 {
   position: absolute;
@@ -64,42 +60,37 @@
   display: grid;
   grid-template-columns: repeat(4, auto);
   justify-content: space-between;
-  max-width: 2.44em;
+  max-width: 1.85em;
   margin-inline: auto;
-  font-size: min((100vw - 2 * var(--gutter)) / 2.44, 36svh);
-  line-height: 0.7;
-  letter-spacing: 0;
+  font-size: min((100vw - 2 * var(--gutter)) / 1.85, 45svh);
+  line-height: calc(15 / 27);
 }
 
 /* Without the empty space inside the outer letters, they meet the margins. */
 .staged h1 span:first-child {
-  margin-left: -0.066em;
+  margin-left: -0.037em;
 }
 
 .staged h1 span:last-child {
-  margin-right: -0.066em;
+  margin-right: -0.037em;
 }
 
-/* Even gaps: round next to straight needs less than straight to straight. */
+/* Even gaps between the letters */
 .staged h1 span:nth-child(2) {
   margin-left: -0.03em;
-}
-
-.staged h1 span:last-child {
-  margin-left: -0.02em;
 }
 
 /* The script reads the ball's place and size from this box. */
 .staged .ball-slot {
   position: relative;
-  width: 0.74em;
+  width: 0.58em;
   color: transparent;
 }
 
 .staged .ball-slot::before {
   content: "";
   position: absolute;
-  inset: -0.01em 0.01em;
+  inset: -0.007em 0.005em;
   border: 2px solid var(--title);
   border-radius: 50%;
 }
@@ -149,7 +140,7 @@
   }
 
   .staged h2 {
-    font-size: 1.75rem;
+    font-size: 1.875rem;
   }
 
   .staged h3,
@@ -186,7 +177,7 @@
 
   .staged .row-end .pill {
     min-height: 32px;
-    font-size: 0.875rem;
+    font-size: 1rem;
   }
 
   .staged .rows,
@@ -202,8 +193,8 @@
   }
 
   .staged h1 {
-    top: calc(48% - 0.35em);
-    font-size: min((100vw - 2 * var(--gutter)) / 2.44, 78svh);
+    top: calc(48% - 0.278em);
+    font-size: min((100vw - 2 * var(--gutter)) / 1.85, 98svh);
   }
 
   .staged .ball-slot::before {
@@ -211,7 +202,7 @@
   }
 
   .staged h2 {
-    font-size: clamp(2.25rem, min(4vw, 7.6svh), calc(var(--fs) * 4.25));
+    font-size: clamp(2.625rem, min(4.3vw, 9svh), calc(var(--fs) * 5));
   }
 
   .staged .content {
@@ -283,7 +274,7 @@
   }
 
   .staged h1 {
-    font-size: min((100vw - 2 * var(--gutter)) / 2.44, 72svh);
+    font-size: min((100vw - 2 * var(--gutter)) / 1.85, 91svh);
   }
 
   .staged #about .row {
@@ -307,7 +298,7 @@
   }
 
   .staged h2 {
-    font-size: 1.75rem;
+    font-size: 2.125rem;
   }
 
   .staged .lead {
@@ -361,6 +352,6 @@
   }
 
   .staged h1 {
-    font-size: min((100vw - 2 * var(--gutter)) / 2.44, 72svh, (52svh - 183px) / 0.35);
+    font-size: min((100vw - 2 * var(--gutter)) / 1.85, 91svh, (52svh - 183px) / 0.278);
   }
 }
