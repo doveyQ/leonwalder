@@ -1,0 +1,13 @@
+---
+import Section from "./Section.astro";
+import { interests } from "../../content/site";
+---
+
+<Section id="interests">
+  {interests.map((item, i) => (
+    <div class="label" data-label={`interest-${i + 1}`}>
+      <h3>{item.title}</h3>
+      <p>{item.text}</p>
+    </div>
+  ))}
+</Section>

@@ -1,0 +1,11 @@
+---
+import PillLink from "../PillLink.astro";
+import Section from "./Section.astro";
+import { profile } from "../../content/site";
+---
+
+<Section id="contact">
+  <div class="label" data-label="contact">
+    <PillLink href={profile.email.href} class="pill-solid pill-mail">{profile.email.label}</PillLink>
+  </div>
+</Section>

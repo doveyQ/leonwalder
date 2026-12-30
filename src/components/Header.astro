@@ -1,0 +1,12 @@
+---
+import PillLink from "./PillLink.astro";
+import { profile } from "../content/site";
+---
+
+<header class="header">
+  <a class="mini" href="/" data-jump="0">{profile.name}</a>
+  <nav class="profiles" aria-label="Profiles">
+    <PillLink href={profile.github.href} rel="me">{profile.github.label}</PillLink>
+    <PillLink href={profile.linkedin.href} rel="me">{profile.linkedin.label}</PillLink>
+  </nav>
+</header>

@@ -1,0 +1,17 @@
+---
+import { sections, type SectionId } from "../../content/site";
+
+interface Props {
+  id: SectionId;
+}
+const { id } = Astro.props;
+const { title, shape } = sections.find((s) => s.id === id)!;
+---
+
+<section class="section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="heading">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <p class="shape-name">{shape}</p>
+  </div>
+  <div class="body"><slot /></div>
+</section>

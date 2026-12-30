@@ -1,0 +1,7 @@
+---
+import { sections } from "../content/site";
+---
+
+<nav class="section-nav" aria-label="Sections">
+  {sections.map((s, i) => <a href={`#${s.id}`} data-jump={i + 1}>{s.title}</a>)}
+</nav>

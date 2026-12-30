@@ -1,0 +1,11 @@
+---
+import { profile } from "../../content/site";
+---
+
+<div class="hero">
+  <h1 aria-label={profile.name}>
+    <span aria-hidden="true">{profile.first}</span>
+    <span aria-hidden="true">{profile.last}</span>
+  </h1>
+  <p class="hero-text">{profile.intro}</p>
+</div>

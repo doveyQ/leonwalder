@@ -1,0 +1,10 @@
+---
+interface Props {
+  href: string;
+  class?: string;
+  rel?: string;
+}
+const { href, rel, class: extra } = Astro.props;
+---
+
+<a class:list={["pill", extra]} href={href} rel={rel}><slot /></a>

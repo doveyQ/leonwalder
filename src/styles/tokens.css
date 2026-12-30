@@ -1,0 +1,35 @@
+/* Every colour on the page, including the canvas (scripts/spheres/theme.ts reads
+   the --sphere-* values from here).
+
+   To change the accent, edit --title and --sphere-link in both blocks:
+             light                     dark
+   forest    #2d4a36  rgb(70 108 78)   #adc29d  rgb(132 162 116)
+   navy      #22334f  rgb(56 80 120)   #afc0d8  rgb(124 148 186)
+   walnut    #5b3a24  rgb(104 70 46)   #d8b48c  rgb(196 160 118) */
+
+:root {
+  color-scheme: light;
+  --bg: #f4ecdb;
+  --ink: #2b241b;
+  --title: #2d4a36;
+  --mark: #a8623a;
+  --track: #d9ccb2;
+  --sphere-seam: rgb(52 37 28);
+  --sphere-main: rgb(178 104 60);
+  --sphere-link: rgb(70 108 78);
+
+  --display: "Funnel Display Variable", system-ui, sans-serif;
+  --sans: "Funnel Sans Variable", system-ui, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1e1b16;
+  --ink: #f1e8d6;
+  --title: #adc29d;
+  --mark: #c98557;
+  --track: #4a4236;
+  --sphere-seam: rgb(40 29 23);
+  --sphere-main: rgb(190 116 70);
+  --sphere-link: rgb(132 162 116);
+}

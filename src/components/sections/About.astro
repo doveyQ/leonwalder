@@ -1,0 +1,18 @@
+---
+import Section from "./Section.astro";
+import { about } from "../../content/site";
+---
+
+<Section id="about">
+  <div class="label" data-label="about-right">
+    <p class="lead">{about.text}</p>
+  </div>
+  <div class="label" data-label="about-left">
+    <h3>{about.tools.title}</h3>
+    <p>{about.tools.text}</p>
+    <div data-nosnippet>
+      <h3 class="second">{about.sports.title}</h3>
+      <p>{about.sports.text}</p>
+    </div>
+  </div>
+</Section>
