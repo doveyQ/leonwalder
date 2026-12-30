@@ -8,6 +8,7 @@ export type Place = { x: number; y: number; unit: number; floor: number };
 export type Layout = "wide" | "tall";
 
 const CONTACT = LAST_STOP;
+const BALL_RADIUS = 1.07; // in units, with the small spheres on its surface
 const MIN_ROOM = 84; // px. With less height than this, a shape is not worth it.
 
 type Box = { left: number; right: number; top: number; bottom: number };
@@ -16,6 +17,16 @@ function fit(room: Box, e: Extent, unit: number, y: number, floor: number): Plac
   const u = Math.min(unit, (room.right - room.left) / (2 * e.x), (room.bottom - room.top) / (e.up + e.down));
   const cy = clamp(y, room.top + e.up * u, Math.max(room.top + e.up * u, room.bottom - e.down * u));
   return { x: (room.left + room.right) / 2, y: cy, unit: u, floor: Math.min(floor, cy + 1.42 * u) };
+}
+
+// Where the ball fills the O of the name.
+export function nameSlot(hero: HTMLElement) {
+  const name = hero.querySelector<HTMLElement>("h1")!, slot = name.querySelector<HTMLElement>(".ball-slot")!;
+  return {
+    x: name.offsetLeft + slot.offsetLeft + slot.offsetWidth / 2,
+    y: name.offsetTop + slot.offsetTop + slot.offsetHeight / 2,
+    unit: slot.offsetWidth / 2 / BALL_RADIUS,
+  };
 }
 
 // Returns null if the text does not fit on one screen.
@@ -28,12 +39,12 @@ export function placeShapes(
   const headerEnd = 64;
 
   if (layout === "wide") {
-    const y = H * 0.48;
-    places.push({ x: W / 2, y, unit: ball, floor: Math.min(H * 0.9, y + ball * 1.4) });
+    const o = nameSlot(hero);
+    places.push({ ...o, floor: Math.min(H * 0.9, o.y + o.unit * 1.4) });
   } else {
-    const room = { left: 20, right: W - 20, top: name.offsetTop + name.offsetHeight - 4, bottom: intro.offsetTop - 28 };
+    const room = { left: 20, right: W - 20, top: name.offsetTop + name.offsetHeight + 24, bottom: intro.offsetTop - Math.max(44, H * 0.09) };
     if (room.bottom - room.top < MIN_ROOM) return null;
-    places.push(fit(room, extents[0], W * 0.33, H * 0.54, intro.offsetTop - 14));
+    places.push(fit(room, extents[0], W * 0.38, (room.top + room.bottom) / 2, intro.offsetTop - Math.max(16, H * 0.04)));
   }
 
   for (let stop = 1; stop <= LAST_STOP; stop++) {

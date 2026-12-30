@@ -48,8 +48,6 @@ h2 {
 
 h1 {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.2em;
   font-size: clamp(3.5rem, 15vw, 9rem);
   font-weight: 700;
   line-height: 0.86;

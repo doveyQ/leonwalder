@@ -1,11 +1,13 @@
 ---
 import { profile } from "../../content/site";
+
+const letters = [...profile.first.toUpperCase()];
 ---
 
 <div class="hero">
   <h1 aria-label={profile.name}>
-    <span aria-hidden="true">{profile.first}</span>
-    <span aria-hidden="true">{profile.last}</span>
+    {/* On the stage, the ball takes the place of the O. */}
+    {letters.map((letter) => <span class:list={{ "ball-slot": letter === "O" }} aria-hidden="true">{letter}</span>)}
   </h1>
   <p class="hero-text">{profile.intro}</p>
 </div>

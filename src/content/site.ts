@@ -5,10 +5,10 @@ export const profile = {
   first: "Leon",
   last: "Walder",
   intro:
-    "Software Engineering student at TU Graz, into backend, systems programming and AI.",
+    "Software Engineering student at TU Graz, into AI, systems programming and cryptography.",
   // Search result snippet (meta description).
   description:
-    "Leon Walder. I'm a Software Engineering student at TU Graz, into backend, systems programming, AI and cryptography.",
+    "Leon Walder. I'm a Software Engineering student at TU Graz, into AI, machine learning, systems programming and cryptography.",
   github: { label: "GitHub", href: "https://github.com/doveyQ" },
   linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/leonwalder" },
   email: { label: "walder.leon@protonmail.com", href: "mailto:walder.leon@protonmail.com" },
@@ -27,11 +27,11 @@ export const sections = [
 export type SectionId = (typeof sections)[number]["id"];
 
 export const about = {
-  text: "I study Software Engineering and Management at TU Graz and build software and websites with kjub. I come from IT security, but I'd rather build the fix than write the report.",
+  text: "I study Software Engineering and Management at TU Graz and build software and websites with kjub. My background is in infosec, and I still like security, but I'd rather build the fix than write the report.",
   skills: [
-    { title: "Languages", text: "Java, C/C++, Python. Learning Rust and TypeScript." },
-    { title: "Backend", text: "Spring Boot, Hibernate, PostgreSQL and Docker." },
+    { title: "Languages", text: "C/C++, Java, Python. Learning Rust and TypeScript." },
     { title: "Systems", text: "Linux, POSIX, RISC-V and SystemVerilog." },
+    { title: "Backend", text: "Spring Boot, Hibernate, PostgreSQL and Docker." },
   ],
   sports: { title: "Sports", text: "Running, gym, volleyball and basketball." },
 };
@@ -75,10 +75,10 @@ export const projects = [
 ];
 
 export const interests = [
-  { title: "Backend", text: "Java, APIs and databases. The part nobody sees." },
+  { title: "AI & ML", text: "How models learn, and what AI agents can really do. Where I want to go next." },
   { title: "Systems", text: "What really happens below the code I write." },
-  { title: "AI & data science", text: "How models learn from data. New to me, and next on my list." },
-  { title: "Cryptography", text: "Why some constructions break and others hold up." },
+  { title: "Security & cryptography", text: "Why some systems break and others hold up." },
+  { title: "Backend", text: "Java, APIs and databases. The part nobody sees." },
 ];
 
 export const contact = {
