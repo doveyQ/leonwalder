@@ -14,9 +14,21 @@ import { profile } from "../content/site";
     <title>{profile.name}</title>
     <meta name="description" content={profile.description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f4ecdb" />
     <script is:inline>
-      // Before the first paint: with JavaScript, the page is the sphere stage.
-      document.documentElement.classList.add("staged");
+      // Before the first paint: with JavaScript, the page is the sphere stage,
+      // in the saved theme or else the system's.
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("staged");
+        let theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch {}
+        if (theme !== "light" && theme !== "dark")
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        root.dataset.theme = theme;
+      })();
     </script>
   </head>
   <body>

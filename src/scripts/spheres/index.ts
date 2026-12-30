@@ -3,9 +3,9 @@ import { sections as list } from "../../content/site";
 import { placeAt, Spheres } from "./draw";
 import { Labels } from "./labels";
 import { placeShapes, type Layout, type Place } from "./layout";
-import { clamp } from "./math";
+import { clamp, smooth } from "./math";
 import { rawProgress, restingProgress, scrollToStop } from "./scroll";
-import { readPalette } from "./theme";
+import { readPalette, type Palette } from "./theme";
 
 const root = document.documentElement;
 const stage = document.querySelector<HTMLElement>(".stage")!;
@@ -27,6 +27,7 @@ let progress = 0, near = -1;
 let frame = 0, last = 0;
 let mouse: { x: number; y: number } | null = null;
 let palette = readPalette();
+let wave: { t: number; from: Palette } | null = null; // the theme is changing
 
 const stopOf = (hash: string) => list.findIndex((s) => `#${s.id}` === hash) + 1;
 
@@ -85,13 +86,19 @@ function render(now: number) {
   if (Math.abs(goal - progress) < 0.0005) progress = goal;
   setNear(Math.round(progress));
 
+  if (wave) {
+    wave.t += dt / 650;
+    if (wave.t >= 1 || still.matches) wave = null;
+  }
+
   const time = still.matches ? 0 : now / 1000;
   context.setTransform(density, 0, 0, density, 0, 0);
   context.clearRect(0, 0, W, H);
   spheres.draw(context, {
     progress, time, dt, places, palette,
     mouse: still.matches || layout === "phone" ? null : mouse,
-    previous: null,
+    // The new colours run down through the spheres.
+    previous: wave && { palette: wave.from, front: smooth(wave.t) * H * 1.1 - 20 },
   });
 
   show(hero, clamp(1 - progress * 3.2, 0, 1));
@@ -132,6 +139,14 @@ document.addEventListener("pointermove", (e) => {
 });
 root.addEventListener("pointerleave", () => (mouse = null));
 still.addEventListener("change", wake);
+
+new MutationObserver(() => {
+  const next = readPalette();
+  if (next.key === palette.key) return;
+  wave = { t: 0, from: palette };
+  palette = next;
+  wake();
+}).observe(root, { attributeFilter: ["data-theme"] });
 
 // Go straight to the section in the address, without a flight from the ball.
 measure();

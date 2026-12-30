@@ -191,6 +191,7 @@ canvas {
   white-space: nowrap;
 }
 
+.tools,
 .profiles {
   display: flex;
   align-items: center;
@@ -268,6 +269,7 @@ canvas {
     font-size: 0.9375rem;
   }
 
+  .tools,
   .profiles {
     gap: 5px;
   }
