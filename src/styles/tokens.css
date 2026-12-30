@@ -18,8 +18,10 @@
   --sphere-main: rgb(178 104 60);
   --sphere-link: rgb(70 108 78);
 
-  --display: "Funnel Display Variable", system-ui, sans-serif;
-  --sans: "Funnel Sans Variable", system-ui, sans-serif;
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 20%, transparent);
+
+  --sans: "Hanken Grotesk Variable", system-ui, sans-serif;
 }
 
 :root[data-theme="dark"] {

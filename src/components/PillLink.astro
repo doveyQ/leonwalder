@@ -1,4 +1,6 @@
 ---
+import Arrow from "./Arrow.astro";
+
 interface Props {
   href: string;
   class?: string;
@@ -7,4 +9,4 @@ interface Props {
 const { href, rel, class: extra } = Astro.props;
 ---
 
-<a class:list={["pill", extra]} href={href} rel={rel}><slot /></a>
+<a class:list={["pill", extra]} href={href} rel={rel}><slot /><Arrow /></a>
