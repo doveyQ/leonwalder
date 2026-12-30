@@ -7,7 +7,7 @@ import { about } from "../../content/site";
 <Section id="about">
   <p class="lead">{about.text}</p>
   <ul class="rows">
-    <Row label={about.tools.title}>{about.tools.text}</Row>
+    {about.skills.map((skill) => <Row label={skill.title}>{skill.text}</Row>)}
     <Row label={about.sports.title}><span data-nosnippet>{about.sports.text}</span></Row>
   </ul>
 </Section>

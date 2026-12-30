@@ -5,10 +5,10 @@ export const profile = {
   first: "Leon",
   last: "Walder",
   intro:
-    "Software Engineering student at TU Graz, interested in security, AI and building software.",
+    "Software Engineering student at TU Graz, into backend, systems programming and AI.",
   // Search result snippet (meta description).
   description:
-    "Leon Walder. I'm a Software Engineering student at TU Graz, interested in security, AI and building software.",
+    "Leon Walder. I'm a Software Engineering student at TU Graz, into backend, systems programming, AI and cryptography.",
   github: { label: "GitHub", href: "https://github.com/doveyQ" },
   linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/in/leonwalder" },
   email: { label: "walder.leon@protonmail.com", href: "mailto:walder.leon@protonmail.com" },
@@ -27,12 +27,13 @@ export const sections = [
 export type SectionId = (typeof sections)[number]["id"];
 
 export const about = {
-  text: "I study Software Engineering and Management at TU Graz and build websites with kjub. Before that, I did internships in IT support, penetration testing and security.",
-  tools: {
-    title: "Tools",
-    text: "C/C++, Java, Python, TypeScript, Rust, Linux, Git and Docker.",
-  },
-  sports: { title: "Away from the desk", text: "Besides uni, I do a lot of sports." },
+  text: "I study Software Engineering and Management at TU Graz and build software and websites with kjub. I come from IT security, but I'd rather build the fix than write the report.",
+  skills: [
+    { title: "Languages", text: "Java, C/C++, Python. Learning Rust and TypeScript." },
+    { title: "Backend", text: "Spring Boot, Hibernate, PostgreSQL and Docker." },
+    { title: "Systems", text: "Linux, POSIX, RISC-V and SystemVerilog." },
+  ],
+  sports: { title: "Sports", text: "Running, gym, volleyball and basketball." },
 };
 
 // Top of the stack first.
@@ -61,27 +62,27 @@ export const experience = [
 export const projects = [
   {
     title: "lenext",
-    text: "A length-extension attack in Rust. It forges valid MAC tags without the key, and shows why Ascon resists.",
+    text: "Forges valid MAC tags without the key, using a length-extension attack. Ascon resists it. Next: an AI agent tries to break both.",
     link: { label: "View on GitHub", href: "https://github.com/doveyQ/lenext" },
-    leaves: ["Rust", "Python", "Ascon"],
+    leaves: ["Rust", "Python", "Cryptography"],
   },
   {
     title: "Client work",
-    text: "With kjub, a small studio run by TU Graz students, I build websites for clients. Custom software and AI automation are next.",
+    text: "Websites and shops with kjub, our studio of three TU Graz students. Clients: LoderFire, Isabelle Theurer, Sabine Leberbauer.",
     link: { label: "Visit kjub.at", href: "https://kjub.at" },
-    leaves: ["Websites", "Software", "AI"],
+    leaves: ["Astro", "TypeScript", "Web"],
   },
 ];
 
 export const interests = [
-  { title: "Systems & architecture", text: "From low-level code to software that scales." },
-  { title: "AI", text: "Building with AI agents and benchmarking what they can actually do." },
-  { title: "Building software", text: "Backend and web, from an idea to something that runs." },
+  { title: "Backend", text: "Java, APIs and databases. The part nobody sees." },
+  { title: "Systems", text: "What really happens below the code I write." },
+  { title: "AI & data science", text: "How models learn from data. New to me, and next on my list." },
   { title: "Cryptography", text: "Why some constructions break and others hold up." },
 ];
 
 export const contact = {
-  text: "Got a project, a question or something to break? Send me an email.",
+  text: "Got a job, a project or a hackathon team with a free spot? Send me an email.",
   links: [
     { label: "Email", text: "walder.leon@protonmail.com", href: "mailto:walder.leon@protonmail.com" },
     { label: "GitHub", text: "doveyQ", href: "https://github.com/doveyQ" },
