@@ -48,13 +48,12 @@ h2 {
 }
 
 h1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.2em;
   font-size: clamp(3.5rem, 15vw, 9rem);
   line-height: 0.86;
   letter-spacing: -0.055em;
-}
-
-h1 span + span {
-  margin-left: 0.2em;
 }
 
 h2 {
@@ -272,6 +271,21 @@ canvas {
   .tools,
   .profiles {
     gap: 5px;
+  }
+}
+
+@media (max-width: 319.98px) {
+  .mini {
+    display: none;
+  }
+
+  .header {
+    justify-content: flex-end;
+  }
+
+  .label .pill-mail {
+    padding-inline: 0.9em;
+    font-size: 0.875rem;
   }
 }
 

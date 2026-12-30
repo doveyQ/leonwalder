@@ -50,7 +50,7 @@ export function placeShapes(
     let unit = W * 0.33 * HOLD[stop].phone, y = H * 0.34;
 
     if (layout === "phone") {
-      const top = Math.round(Math.min(H * (stop === CONTACT ? 0.7 : 0.565), H - body.offsetHeight - 20));
+      const top = Math.round(Math.min(H * (stop === CONTACT ? 0.7 : W < 600 ? 0.565 : 0.64), H - body.offsetHeight - 20));
       body.style.top = `${top}px`;
       room.bottom = top - 14;
     } else if (stop === CONTACT) {
