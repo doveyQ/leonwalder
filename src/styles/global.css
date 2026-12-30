@@ -378,6 +378,10 @@ a:hover > .arrow {
     margin-top: 18px;
   }
 
+  #about .row {
+    grid-template-columns: 5rem 1fr;
+  }
+
   /* Projects need the full width for their text. */
   #projects .row {
     grid-template-columns: 1fr;
